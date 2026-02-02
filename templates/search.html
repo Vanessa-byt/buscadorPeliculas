@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Resultados de busqueda{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Resultados para: "{{ termino }}"</h2>
+
+<div class="row">
+  {% if pelis %}
+    {% for peli in pelis %}
+    <div class="col-12 col-md-6 col-lg-3 mb-4">
+      <div class="card bg-dark text-white">
+        {% if peli.poster_path %}
+        <img src="https://image.tmdb.org/t/p/w500{{ peli.poster_path }}" 
+             class="card-img-top" 
+             alt="{{ peli.title }}">
+        {% endif %}
+        <div class="card-body">
+          <h5 class="card-title">{{ peli.title }}</h5>
+          <p> {{ peli.vote_average }}</p>
+          <p>{{ peli.release_date[:4] }}</p>
+          <a href="{{ url_for('detalle', id=peli.id) }}" class="btn btn-sm btn-light mt-2">Ver mas</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p>No se encontro nada de lo que buscas :D</p>
+  {% endif %}
+</div>
+{% endblock %}
